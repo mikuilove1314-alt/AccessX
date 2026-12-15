@@ -12,7 +12,8 @@ jobs:
     steps:
       - name: 删除多余 Release
         run: |
-          gh release delete v8.0 -y --cleanup-tag || true
-          gh release delete v7.9 -y --cleanup-tag || true
+          R=mikuilove1314-alt/AccessX
+          gh release delete v8.0 -R $R -y --cleanup-tag || true
+          gh release delete v7.9 -R $R -y --cleanup-tag || true
           echo "--- 剩余 Release ---"
-          gh release list
+          gh release list -R mikuilove1314-alt/AccessX
