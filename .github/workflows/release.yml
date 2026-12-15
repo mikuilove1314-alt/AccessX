@@ -24,15 +24,16 @@ jobs:
       - name: Install SDK packages
         run: |
           yes | sdkmanager --licenses >/dev/null 2>&1 || true
-          sdkmanager "platforms;android-36" "build-tools;34.0.0" >/dev/null
+          sdkmanager "platforms;android-35" "build-tools;34.0.0"
+          ls "$ANDROID_HOME/platforms" "$ANDROID_HOME/build-tools"
 
       - name: Build APK
         run: |
           TAG="${GITHUB_REF_NAME#v}"
           JH="$JAVA_HOME" \
           BT="$ANDROID_HOME/build-tools/34.0.0" \
-          PLAT="$ANDROID_HOME/platforms/android-36/android.jar" \
-          FA="$ANDROID_HOME/platforms/android-36/framework.aidl" \
+          PLAT="$ANDROID_HOME/platforms/android-35/android.jar" \
+          FA="$ANDROID_HOME/platforms/android-35/framework.aidl" \
           VCODE="${{ github.run_number }}" VNAME="$TAG" bash build.sh
 
       - name: Pack source
