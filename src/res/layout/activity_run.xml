@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="@color/bg">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="56dp"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:paddingLeft="16dp"
+        android:paddingRight="8dp"
+        android:background="@color/surface">
+
+        <TextView
+            android:id="@+id/rTitle"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="模块"
+            android:textColor="@color/text"
+            android:textSize="15sp"
+            android:textStyle="bold"
+            android:singleLine="true"
+            android:ellipsize="end" />
+
+        <TextView
+            android:id="@+id/rLogBtn"
+            android:layout_width="wrap_content"
+            android:layout_height="36dp"
+            android:paddingLeft="12dp"
+            android:paddingRight="12dp"
+            android:gravity="center"
+            android:background="@drawable/bg_btn"
+            android:text="日志"
+            android:textColor="@color/text"
+            android:textSize="12sp" />
+
+        <TextView
+            android:id="@+id/rClose"
+            android:layout_width="44dp"
+            android:layout_height="36dp"
+            android:layout_marginLeft="8dp"
+            android:gravity="center"
+            android:text="✕"
+            android:textColor="@color/dim"
+            android:textSize="16sp" />
+    </LinearLayout>
+
+    <WebView
+        android:id="@+id/rWeb"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:background="@color/bg" />
+
+    <ScrollView
+        android:id="@+id/rLogWrap"
+        android:layout_width="match_parent"
+        android:layout_height="132dp"
+        android:background="@color/surface2"
+        android:visibility="gone">
+
+        <TextView
+            android:id="@+id/rLog"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:padding="10dp"
+            android:textColor="@color/dim"
+            android:textSize="11sp"
+            android:textIsSelectable="true" />
+    </ScrollView>
+</LinearLayout>

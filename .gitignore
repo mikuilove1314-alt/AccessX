@@ -1,0 +1,6 @@
+out/
+build/
+libs/plat/android.jar
+*.iml
+.idea/
+.DS_Store

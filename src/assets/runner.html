@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+  body { background:#FFFFFF; color:#333333; font-family:monospace; font-size:11px; margin:0; padding:8px; }
+</style>
+</head>
+<body>
+<script>
+var ModApi = {
+  log: function (s) { JSBridge.log(String(s)); },
+  toast: function (s) { JSBridge.toast(String(s)); },
+  exec: function (c) { return JSBridge.exec(String(c)); },
+  back: function () { return JSBridge.back(); },
+  click: function (x, y) { return JSBridge.click(x | 0, y | 0); },
+  swipe: function (x1, y1, x2, y2, d) { return JSBridge.swipe(x1 | 0, y1 | 0, x2 | 0, y2 | 0, d | 0); },
+  sleep: function (ms) { JSBridge.sleep(ms | 0); },
+  apps: function () { return JSON.parse(JSBridge.apps()); },
+  appInfo: function (p) { return JSON.parse(JSBridge.appInfo(String(p))); },
+  appStop: function (p) { return JSBridge.appStop(String(p)); },
+  appDisable: function (p, off) { return JSBridge.appDisable(String(p), off ? true : false); },
+  permGrant: function (p, perm, on) { return JSBridge.permGrant(String(p), String(perm), on ? true : false); },
+  setting: function (ns, k, v) { return JSBridge.setting(String(ns), String(k), v == null ? null : String(v)); },
+  apkPath: function (p) { return JSBridge.apkPath(String(p)); },
+  apkExport: function (p, d) { return JSBridge.apkExport(String(p), d == null ? '' : String(d)); },
+  apkInstall: function (path) { return JSBridge.apkInstall(String(path)); },
+  hook: function (t) { return JSBridge.hook(String(t)); }
+};
+window.onerror = function (m) { JSBridge.log("[JS 错误] " + m); return true; };
+window.addEventListener('unhandledrejection', function (e) {
+  JSBridge.log("[JS 错误] " + (e && e.reason));
+});
+try {
+  var src = JSBridge.getScript();
+  if (!src || src.length < 3) {
+    JSBridge.log("模块里没有 script.js 内容");
+  } else {
+    JSBridge.log("— 开始执行 JS 模块 —");
+    (0, eval)(src);
+  }
+} catch (e) {
+  JSBridge.log("[JS 错误] " + e);
+}
+JSBridge.log("— 脚本解析结束（异步回调可能仍在跑）—");
+</script>
+</body>
+</html>

@@ -1,0 +1,39 @@
+# AccessX
+
+Android 无障碍模块盒。纯 framework API 手写工程，不依赖 Gradle / AndroidX，
+用 aapt2 + javac + d8 + zipalign + apksigner 六步直接出 APK。
+
+当前版本 7.0（versionCode 61）。
+
+## 功能
+
+- 导入 ZIP 形态的 JS 模块，模块可常驻运行、可开关
+- 无障碍服务 + Shizuku 双通道执行命令
+- 组件检测器：抓取当前屏幕全部无障碍节点并悬浮标注
+- 无障碍悬浮窗：JS 侧可创建任意悬浮层（`FloatWeb` / `JsHub`）
+- 导航栏为 WebView 实现的白 / 黑玻璃胶囊，支持拖动翻页
+- 设置页内置深色模式（夜间资源 + 运行时配置注入）
+
+## 目录
+
+```
+src/java/com/a11ybox/    Java 源码
+src/res/                 资源（drawable / layout / values / values-night）
+src/assets/nav.html      导航栏玻璃与手势（唯一入口）
+build.sh                 构建脚本
+libs/api libs/prov libs/aidl   Shizuku 依赖 jar
+libs/plat/android.jar    需自备（见下）
+modbox.keystore          调试签名，alias modbox，口令 modbox123
+samples/                 示例 JS 模块
+```
+
+## 构建
+
+1. 准备 JDK 17、Android build-tools 34、platform android-36
+2. 把 `android.jar` 放到 `libs/plat/android.jar`，或用 `PLAT=/path/to/android.jar` 指定
+3. 可选环境变量：`JH`（JDK 目录）、`BT`（build-tools 目录）
+4. 执行 `bash build.sh`，产物在 `out/AccessX-v7.0.apk`
+
+## 说明
+
+签名用的是仓库内调试 keystore，仅用于本地覆盖安装，正式发布请替换。

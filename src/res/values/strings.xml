@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">AccessX</string>
+    <string name="tab_home">主页</string>
+    <string name="tab_modules">模块</string>
+</resources>
