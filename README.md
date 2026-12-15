@@ -27,6 +27,10 @@ modbox.keystore          调试签名，alias modbox，口令 modbox123
 samples/                 示例 JS 模块
 ```
 
+## 源码压缩包
+
+`AccessX-src-v7.0.zip` 是本仓库同版本的打包文件，直接下载即可。
+
 ## 构建
 
 1. 准备 JDK 17、Android build-tools 34、platform android-36
