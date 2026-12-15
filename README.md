@@ -30,8 +30,8 @@ modbox.keystore          调试签名，alias modbox，口令 modbox123
 
 下载页：<https://github.com/mikuilove1314-alt/AccessX/releases/latest>
 
-`AccessX-v7.5.apk` 是编译好的安装包，调试签名（CN=ModBox），可直接覆盖安装。
-仓库根目录的同名文件是构建产物，正式下载请走 Releases；打 `v*` tag 时 Actions 会自动发布 release 并挂上 APK。
+Release 里的 `AccessX-vX.Y.apk` 是编译好的安装包，调试签名（CN=ModBox），可直接覆盖安装。
+仓库不存放构建产物：推 `v*` tag 时 Actions 会自己编 APK、打包源码，一起挂到该 tag 的 Release。
 7.5 执行通道：Shizuku UserService / Shizuku newProcess / Root / 应用身份自动降级，Shizuku 8 秒无响应即切换，
 不再让命令卡满 60 秒；通道自检会显示服务端版本与 newProcess 异常原因。
 

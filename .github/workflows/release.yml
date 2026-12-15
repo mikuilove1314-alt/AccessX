@@ -1,4 +1,4 @@
-name: Release APK
+name: Build & Release
 
 on:
   push:
@@ -9,14 +9,42 @@ permissions:
   contents: write
 
 jobs:
-  release:
+  build:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Publish release with APK
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - uses: android-actions/setup-android@v3
+
+      - name: Install SDK packages
+        run: |
+          yes | sdkmanager --licenses >/dev/null 2>&1 || true
+          sdkmanager "platforms;android-36" "build-tools;34.0.0" >/dev/null
+
+      - name: Build APK
+        run: |
+          TAG="${GITHUB_REF_NAME#v}"
+          JH="$JAVA_HOME" \
+          BT="$ANDROID_HOME/build-tools/34.0.0" \
+          PLAT="$ANDROID_HOME/platforms/android-36/android.jar" \
+          FA="$ANDROID_HOME/platforms/android-36/framework.aidl" \
+          VCODE="${{ github.run_number }}" VNAME="$TAG" bash build.sh
+
+      - name: Pack source
+        run: |
+          TAG="${GITHUB_REF_NAME#v}"
+          zip -qr "AccessX-src-v$TAG.zip" src build.sh README.md modbox.keystore libs/api libs/prov libs/aidl
+
+      - name: Publish release
         uses: softprops/action-gh-release@v2
         with:
           name: AccessX ${{ github.ref_name }}
-          files: AccessX-*.apk
+          files: |
+            out/AccessX-*.apk
+            AccessX-src-v*.zip
           generate_release_notes: true
-          draft: false

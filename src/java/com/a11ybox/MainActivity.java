@@ -63,6 +63,7 @@ public class MainActivity extends Activity {
     @Override
     protected void onCreate(Bundle b) {
         super.onCreate(b);
+        Shell.init(this);
         setContentView(R.layout.activity_pager);
 
         pager = findViewById(R.id.pagerView);

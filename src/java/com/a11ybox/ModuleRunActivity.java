@@ -119,6 +119,14 @@ public class ModuleRunActivity extends Activity {
                 "    adb: function(name, args){ return MB.adb(String(name), args == null ? '' : String(args)); },\n" +
                 "    adbList: function(){ return JSON.parse(MB.adbList()); },\n" +
                 "    sh: function(c){ return MB.sh(String(c)); },\n" +
+                "    sh2: function(c,sec){ return MB.sh2(String(c), sec|0); },\n" +
+                "    start: function(c,sec){ return MB.shStart(String(c), sec|0); },\n" +
+                "    poll: function(id){ return MB.shPoll(id|0); },\n" +
+                "    chInfo: function(){ return JSON.parse(MB.shellInfo()); },\n" +
+                "    chReset: function(){ return JSON.parse(MB.shellReset()); },\n" +
+                "    chSet: function(n){ MB.setChannel(String(n)); },\n" +
+                "    openShizuku: function(){ MB.openShizuku(); },\n" +
+                "    requestPerm: function(){ return MB.requestPerm(); },\n" +
                 "    back: function(){ return MB.back(); },\n" +
                 "    home: function(){ return MB.home(); },\n" +
                 "    recents: function(){ return MB.recents(); },\n" +
@@ -269,9 +277,64 @@ public class ModuleRunActivity extends Activity {
         @JavascriptInterface
         public String sh(String cmd) {
             log("▶ sh -c " + cmd);
-            String out = Shell.exec(cmd, 60000);
+            String out = Shell.exec(cmd, 12000);
             log(out);
             return out;
+        }
+
+        @JavascriptInterface
+        public String sh2(String cmd, int sec) {
+            log("▶ sh -c " + cmd);
+            String out = Shell.exec(cmd, sec <= 0 ? 12000 : sec * 1000L);
+            log(out);
+            return out;
+        }
+
+        @JavascriptInterface
+        public int shStart(String cmd, int sec) {
+            log("▶ sh -c " + cmd);
+            return Shell.execStart(cmd, sec <= 0 ? 12000 : sec * 1000L);
+        }
+
+        @JavascriptInterface
+        public String shPoll(int id) {
+            String r = Shell.execPoll(id);
+            if (!"null".equals(r)) log(r);
+            return r;
+        }
+
+        @JavascriptInterface
+        public void openShizuku() {
+            Shell.init(ModuleRunActivity.this);
+            Shell.openShizuku();
+            log("跳转 Shizuku");
+        }
+
+        @JavascriptInterface
+        public boolean requestPerm() {
+            boolean r = Shell.requestPerm();
+            log("请求 Shizuku 授权 => " + r);
+            return r;
+        }
+
+        @JavascriptInterface
+        public String shellInfo() {
+            String r = Shell.info();
+            log("通道：" + r);
+            return r;
+        }
+
+        @JavascriptInterface
+        public String shellReset() {
+            String r = Shell.resetChannel();
+            log("通道已重置：" + r);
+            return r;
+        }
+
+        @JavascriptInterface
+        public void setChannel(String name) {
+            Shell.setChannel(name);
+            log("执行通道 → " + Shell.channelName(Shell.channel()));
         }
 
         @JavascriptInterface
