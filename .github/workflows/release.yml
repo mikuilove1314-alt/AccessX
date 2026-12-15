@@ -41,12 +41,15 @@ jobs:
         run: |
           set -x
           TAG="${GITHUB_REF_NAME#v}"
+          MAJ="${TAG%%.*}"; REST="${TAG#*.}"; MIN="${REST%%[!0-9]*}"
+          VCODE=$(( MAJ * 1000 + ${MIN:-0} * 10 ))
+          echo "TAG=$TAG VCODE=$VCODE"
           SDK="${ANDROID_SDK_ROOT:-$ANDROID_HOME}"
           JH="$JAVA_HOME" \
           BT="$SDK/build-tools/34.0.0" \
           PLAT="$SDK/platforms/android-35/android.jar" \
           FA="$SDK/platforms/android-35/framework.aidl" \
-          VCODE="${{ github.run_number }}" VNAME="$TAG" \
+          VCODE="$VCODE" VNAME="$TAG" \
           bash build.sh
 
       - name: Pack source
