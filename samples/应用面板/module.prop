@@ -1,5 +1,0 @@
-name=应用面板
-version=1.0
-author=miku1314
-description=仿 ShizuPosed 风格的应用管理面板：停止、冻结、解冻、导出 APK，实时日志与 Shizuku 状态检测
-type=UI
