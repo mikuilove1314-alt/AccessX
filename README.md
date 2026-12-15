@@ -3,7 +3,7 @@
 Android 无障碍模块盒。纯 framework API 手写工程，不依赖 Gradle / AndroidX，
 用 aapt2 + javac + d8 + zipalign + apksigner 六步直接出 APK。
 
-当前版本 7.3（versionCode 64）。
+当前版本 7.5（versionCode 66）。
 
 ## 功能
 
@@ -28,8 +28,8 @@ modbox.keystore          调试签名，alias modbox，口令 modbox123
 
 ## 安装包
 
-`AccessX-v7.3.apk` 是编译好的安装包，调试签名（CN=ModBox），可直接覆盖安装。
-7.3 执行通道接口：Shizuku / Root / 应用身份三通道自动降级，Shizuku 8 秒无响应即切换，
+`AccessX-v7.5.apk` 是编译好的安装包，调试签名（CN=ModBox），可直接覆盖安装。
+7.5 执行通道：Shizuku UserService / Shizuku newProcess / Root / 应用身份自动降级，Shizuku 8 秒无响应即切换，
 不再让命令卡满 60 秒；通道自检会显示服务端版本与 newProcess 异常原因。
 
 ## 源码压缩包
@@ -42,7 +42,7 @@ modbox.keystore          调试签名，alias modbox，口令 modbox123
 1. 准备 JDK 17、Android build-tools 34、platform android-36
 2. 把 `android.jar` 放到 `libs/plat/android.jar`，或用 `PLAT=/path/to/android.jar` 指定
 3. 可选环境变量：`JH`（JDK 目录）、`BT`（build-tools 目录）
-4. 执行 `bash build.sh`，产物在 `out/AccessX-v7.3.apk`
+4. 执行 `bash build.sh`，产物在 `out/AccessX-v7.5.apk`
 
 ## 说明
 
