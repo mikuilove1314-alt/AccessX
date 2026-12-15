@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>应用面板</title>
+<style>
+:root{
+  --bg1:#E7EEFB;--bg2:#F8F1F8;--bg3:#E9F4FD;
+  --card:rgba(255,255,255,.58);--card2:rgba(255,255,255,.78);
+  --line:rgba(255,255,255,.72);--hair:rgba(16,24,40,.10);
+  --text:#111114;--dim:#8A8A8E;--sub:#5B5B62;
+  --ok:#22C55E;--warn:#E5484D;--pill:rgba(255,255,255,.94);
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg1:#0B0D14;--bg2:#141220;--bg3:#0A1118;
+    --card:rgba(255,255,255,.07);--card2:rgba(255,255,255,.12);
+    --line:rgba(255,255,255,.16);--hair:rgba(255,255,255,.10);
+    --text:#F2F3F6;--dim:#9A9BA3;--sub:#C7C8CF;
+    --pill:rgba(255,255,255,.22);
+  }
+}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;
+  -webkit-user-select:none;user-select:none;}
+html,body{height:100%;}
+body{
+  font-family:-apple-system,"PingFang SC","Noto Sans CJK SC",system-ui,sans-serif;
+  color:var(--text);
+  background:linear-gradient(315deg,var(--bg1),var(--bg2) 46%,var(--bg3));
+  background-attachment:fixed;
+  padding:0 16px 108px;
+  overflow-x:hidden;
+  -webkit-overflow-scrolling:touch;
+}
+header{padding:22px 2px 6px;}
+h1{font-size:27px;letter-spacing:-.4px;}
+.sub{margin-top:5px;font-size:11.5px;color:var(--dim);}
+.page{display:none;}
+.page.on{display:block;animation:fade .22s ease;}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:20px;
+  padding:16px;margin-top:14px;
+  backdrop-filter:blur(14px) saturate(1.3);-webkit-backdrop-filter:blur(14px) saturate(1.3);
+  box-shadow:0 6px 18px rgba(17,17,20,.05),inset 0 1px 0 rgba(255,255,255,.6);
+}
+.card h2{font-size:11px;letter-spacing:.06em;color:var(--dim);font-family:monospace;font-weight:600;}
+.row{display:flex;align-items:center;gap:10px;padding:11px 0;border-bottom:1px solid var(--hair);}
+.row:last-child{border-bottom:none;padding-bottom:2px;}
+.row .g{flex:1;min-width:0;}
+.row .t{font-size:13.5px;}
+.row .s{font-size:11px;color:var(--dim);margin-top:3px;word-break:break-all;}
+.val{font-size:12px;color:var(--sub);}
+.ok{color:var(--ok);} .bad{color:var(--warn);}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;
+  height:38px;padding:0 16px;border-radius:12px;font-size:12.5px;
+  background:var(--card2);border:1px solid var(--line);color:var(--text);
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  transition:transform .16s ease,opacity .16s;
+}
+.btn:active{transform:scale(.96);opacity:.85;}
+.btn.wide{width:100%;margin-top:12px;}
+.search{
+  width:100%;height:42px;margin-top:12px;padding:0 14px;border-radius:14px;
+  background:var(--card);border:1px solid var(--line);color:var(--text);
+  font-size:13px;outline:none;backdrop-filter:blur(12px);
+  -webkit-user-select:text;user-select:text;
+}
+.search::placeholder{color:var(--dim);}
+.chips{display:flex;gap:8px;margin-top:10px;overflow-x:auto;padding-bottom:2px;}
+.chip{
+  flex:0 0 auto;height:30px;padding:0 13px;border-radius:999px;font-size:11.5px;
+  display:flex;align-items:center;background:var(--card);border:1px solid var(--line);
+  color:var(--sub);
+}
+.chip.on{background:var(--pill);color:var(--text);font-weight:600;}
+.item{
+  display:flex;align-items:center;gap:10px;padding:11px 0;
+  border-bottom:1px solid var(--hair);
+}
+.item:last-child{border-bottom:none;}
+.ico{
+  width:34px;height:34px;border-radius:11px;flex:0 0 auto;
+  display:flex;align-items:center;justify-content:center;
+  background:var(--card2);border:1px solid var(--line);
+  font-size:13px;font-weight:700;color:var(--sub);
+}
+.info{flex:1;min-width:0;}
+.name{font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.pkg{font-size:10.5px;color:var(--dim);margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.acts{display:flex;gap:6px;flex:0 0 auto;}
+.mini{
+  height:30px;padding:0 10px;border-radius:9px;font-size:11px;
+  background:var(--card2);border:1px solid var(--line);color:var(--sub);
+  display:flex;align-items:center;
+}
+.mini:active{transform:scale(.94);}
+.mini.danger{color:var(--warn);}
+.tag{
+  font-size:10px;padding:1px 6px;border-radius:6px;
+  background:var(--card2);border:1px solid var(--line);color:var(--dim);
+  margin-left:6px;
+}
+.logs{
+  height:calc(100vh - 300px);min-height:220px;overflow-y:auto;margin-top:12px;
+  font-family:monospace;font-size:11px;line-height:1.65;color:var(--sub);
+  -webkit-overflow-scrolling:touch;
+}
+.logs .l{padding:3px 0;border-bottom:1px dashed var(--hair);word-break:break-all;}
+.logs .l b{color:var(--ok);font-weight:600;}
+.logs .l i{color:var(--warn);font-style:normal;}
+nav{
+  position:fixed;left:16px;right:16px;bottom:16px;height:60px;
+  border-radius:999px;background:var(--card);border:1px solid var(--line);
+  backdrop-filter:blur(20px) saturate(1.4);-webkit-backdrop-filter:blur(20px) saturate(1.4);
+  box-shadow:0 10px 26px rgba(17,17,20,.14),inset 0 1px 0 rgba(255,255,255,.6);
+  display:flex;align-items:center;padding:6px;
+}
+nav .pill{
+  position:absolute;top:6px;bottom:6px;left:6px;width:calc((100% - 12px)/4);
+  border-radius:999px;background:var(--pill);
+  box-shadow:0 3px 10px rgba(17,17,20,.10),inset 0 0 0 1px rgba(255,255,255,.6);
+  transition:transform .30s cubic-bezier(.32,1.34,.44,1);
+  will-change:transform;
+}
+nav .tab{
+  flex:1;height:100%;display:flex;align-items:center;justify-content:center;
+  font-size:12px;color:var(--sub);position:relative;z-index:1;
+  transition:color .2s;
+}
+nav .tab.on{color:var(--text);font-weight:700;}
+.hint{font-size:11px;color:var(--dim);line-height:1.7;margin-top:10px;}
+.more{width:100%;margin-top:12px;}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>应用面板</h1>
+  <div class="sub" id="sub">正在读取…</div>
+</header>
+
+<section class="page on" id="p-home">
+  <div class="card">
+    <h2>运行环境</h2>
+    <div class="row"><div class="g"><div class="t">Shizuku</div><div class="s" id="szState">检测中…</div></div><div class="val" id="szVal">—</div></div>
+    <div class="row"><div class="g"><div class="t">无障碍服务</div><div class="s">供点击、滑动、返回等界面操作使用</div></div><div class="val" id="a11yVal">—</div></div>
+    <div class="row"><div class="g"><div class="t">已安装应用</div><div class="s" id="appState">—</div></div><div class="val" id="appVal">—</div></div>
+    <button class="btn wide" id="btnRefresh">重新检测</button>
+  </div>
+
+  <div class="card">
+    <h2>能力边界</h2>
+    <div class="hint">
+      本面板通过 Shizuku（shell 身份）管理应用状态：停止进程、冻结/解冻、导出安装包。<br>
+      进程内注入（Xposed 那类 hook）需要 root 或 ptrace，shell 身份被 SELinux 拒绝，做不到，所以这里不提供。
+    </div>
+  </div>
+</section>
+
+<section class="page" id="p-apps">
+  <input class="search" id="q" placeholder="搜索应用名或包名">
+  <div class="chips" id="chips">
+    <div class="chip on" data-f="user">用户应用</div>
+    <div class="chip" data-f="all">全部</div>
+    <div class="chip" data-f="system">系统应用</div>
+    <div class="chip" data-f="frozen">已冻结</div>
+  </div>
+  <div class="card" id="listCard">
+    <div id="list"></div>
+    <button class="btn more" id="btnMore" style="display:none">加载更多</button>
+  </div>
+</section>
+
+<section class="page" id="p-logs">
+  <div class="card">
+    <h2>操作日志</h2>
+    <div class="logs" id="logs"></div>
+    <button class="btn wide" id="btnClear">清空日志</button>
+  </div>
+</section>
+
+<section class="page" id="p-set">
+  <div class="card">
+    <h2>设置</h2>
+    <div class="row"><div class="g"><div class="t">导出目录</div><div class="s">导出的安装包放在这里</div></div><div class="val">/data/local/tmp</div></div>
+    <div class="row"><div class="g"><div class="t">模块版本</div><div class="s">应用面板 1.0</div></div><div class="val">UI</div></div>
+    <button class="btn wide" id="btnRepo">打开项目主页</button>
+    <button class="btn wide" id="btnClose">关闭模块</button>
+  </div>
+  <div class="card">
+    <h2>说明</h2>
+    <div class="hint">
+      冻结使用 pm disable-user，解冻使用 pm enable，都存在本机系统层面生效，重启不会自动恢复。<br>
+      导出只复制 APK 本体，不含数据目录。
+    </div>
+  </div>
+</section>
+
+<nav id="nav">
+  <div class="pill" id="pill"></div>
+  <div class="tab on" data-i="0">主页</div>
+  <div class="tab" data-i="1">应用</div>
+  <div class="tab" data-i="2">日志</div>
+  <div class="tab" data-i="3">设置</div>
+</nav>
+
+<script>
+var pages=['p-home','p-apps','p-logs','p-set'];
+var cur=0;
+var pill=document.getElementById('pill');
+var tabs=[].slice.call(document.querySelectorAll('#nav .tab'));
+var allApps=[];
+var frozen={};
+var filter='user';
+var shown=40;
+var logCount=0;
+
+function ts(){
+  var d=new Date();
+  function p(n){return n<10?'0'+n:''+n;}
+  return p(d.getHours())+':'+p(d.getMinutes())+':'+p(d.getSeconds());
+}
+function log(msg,bad){
+  var box=document.getElementById('logs');
+  var el=document.createElement('div');
+  el.className='l';
+  el.innerHTML='<b>'+ts()+'</b> '+(bad?'<i>'+esc(msg)+'</i>':esc(msg));
+  box.appendChild(el);
+  box.scrollTop=box.scrollHeight;
+  logCount++;
+  try{MbApi.log('['+ts()+'] '+msg);}catch(e){}
+}
+function esc(s){
+  return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+}
+function go(i){
+  cur=i;
+  pages.forEach(function(id,k){
+    document.getElementById(id).className='page'+(k===i?' on':'');
+  });
+  tabs.forEach(function(t,k){t.className='tab'+(k===i?' on':'');});
+  pill.style.transform='translateX('+(i*100)+'%)';
+  if(i===1&&!allApps.length)loadApps();
+}
+tabs.forEach(function(t){t.onclick=function(){go(+t.dataset.i);};});
+
+function setVal(id,text,ok){
+  var e=document.getElementById(id);
+  e.textContent=text;
+  e.className='val '+(ok===true?'ok':(ok===false?'bad':''));
+}
+
+function checkEnv(){
+  var sz='—';
+  try{
+    var r=MbApi.sh('id');
+    if(r&&r.indexOf('uid=')>=0){
+      sz=r.indexOf('uid=2000')>=0?'shell':'已授权';
+      setVal('szVal','已授权',true);
+      document.getElementById('szState').textContent=r.trim();
+    }else{
+      setVal('szVal','未授权',false);
+      document.getElementById('szState').textContent=(r||'Shizuku 未连接').trim();
+    }
+  }catch(e){
+    setVal('szVal','不可用',false);
+    document.getElementById('szState').textContent=''+e;
+  }
+  var a=false;
+  try{a=!!MB_A11Y();}catch(e){}
+  setVal('a11yVal',a?'已开启':'未开启',a);
+  try{
+    var list=MbApi.apps();
+    allApps=list||[];
+    document.getElementById('appVal').textContent=allApps.length+' 个';
+    var user=allApps.filter(function(x){return !x.system;}).length;
+    document.getElementById('appState').textContent='用户 '+user+' 个，系统 '+(allApps.length-user)+' 个';
+    document.getElementById('sub').textContent='已载入 '+allApps.length+' 个应用 · Shizuku '+(sz==='—'?'检测中':(document.getElementById('szVal').textContent));
+  }catch(e){
+    log('读取应用列表失败：'+e,true);
+  }
+  loadFrozen();
+}
+
+function loadFrozen(){
+  try{
+    var r=MbApi.sh('pm list packages -d');
+    frozen={};
+    if(r&&r.indexOf('package:')>=0){
+      r.split('\n').forEach(function(line){
+        var m=line.trim().match(/^package:(.+)$/);
+        if(m)frozen[m[1]]=true;
+      });
+    }
+  }catch(e){}
+}
+
+function loadApps(){
+  if(!allApps.length)checkEnv();
+  render();
+}
+
+function match(a){
+  if(filter==='system'&&!a.system)return false;
+  if(filter==='user'&&a.system)return false;
+  if(filter==='frozen'&&!frozen[a.pkg])return false;
+  var q=document.getElementById('q').value.trim().toLowerCase();
+  if(!q)return true;
+  return (a.label||'').toLowerCase().indexOf(q)>=0||(a.pkg||'').toLowerCase().indexOf(q)>=0;
+}
+
+function render(){
+  var box=document.getElementById('list');
+  var rows=allApps.filter(match);
+  var slice=rows.slice(0,shown);
+  var html='';
+  slice.forEach(function(a){
+    var fz=!!frozen[a.pkg];
+    html+='<div class="item">'
+      +'<div class="ico">'+esc((a.label||'?').slice(0,1))+'</div>'
+      +'<div class="info"><div class="name">'+esc(a.label||a.pkg)
+      +(a.system?'<span class="tag">系统</span>':'')
+      +(fz?'<span class="tag">已冻结</span>':'')+'</div>'
+      +'<div class="pkg">'+esc(a.pkg)+'</div></div>'
+      +'<div class="acts">'
+      +'<div class="mini danger" data-act="stop" data-pkg="'+esc(a.pkg)+'">停止</div>'
+      +'<div class="mini" data-act="'+(fz?'enable':'disable')+'" data-pkg="'+esc(a.pkg)+'">'+(fz?'解冻':'冻结')+'</div>'
+      +'<div class="mini" data-act="export" data-pkg="'+esc(a.pkg)+'">导出</div>'
+      +'</div></div>';
+  });
+  box.innerHTML=html||'<div class="hint">没有匹配的应用</div>';
+  var more=document.getElementById('btnMore');
+  more.style.display=rows.length>shown?'block':'none';
+  more.textContent='加载更多（还有 '+(rows.length-shown)+' 个）';
+}
+
+document.getElementById('listCard').addEventListener('click',function(e){
+  var el=e.target.closest('.mini');
+  if(!el)return;
+  var pkg=el.dataset.pkg,act=el.dataset.act;
+  if(act==='stop'){
+    var r=MbApi.appStop(pkg);
+    log('停止 '+pkg+' → '+r.replace(/\n/g,' '),/err|Exception/i.test(r));
+    MbApi.toast('已发送停止指令');
+  }else if(act==='disable'){
+    var r2=MbApi.appDisable(pkg,true);
+    log('冻结 '+pkg+' → '+(r2||'ok'),/err|Exception|Error/i.test(r2||''));
+    frozen[pkg]=true;render();
+  }else if(act==='enable'){
+    var r3=MbApi.appDisable(pkg,false);
+    log('解冻 '+pkg+' → '+(r3||'ok'),/err|Exception|Error/i.test(r3||''));
+    delete frozen[pkg];render();
+  }else if(act==='export'){
+    var r4=MbApi.apkExport(pkg,'');
+    log('导出 '+pkg+' → '+r4.replace(/\n/g,' '),/err|denied/i.test(r4));
+    MbApi.toast('已导出到 /data/local/tmp');
+  }
+});
+
+document.getElementById('q').addEventListener('input',function(){shown=40;render();});
+document.getElementById('chips').addEventListener('click',function(e){
+  var c=e.target.closest('.chip');
+  if(!c)return;
+  [].slice.call(this.children).forEach(function(x){x.className='chip';});
+  c.className='chip on';
+  filter=c.dataset.f;
+  shown=40;
+  render();
+});
+document.getElementById('btnMore').addEventListener('click',function(){
+  shown+=40;render();
+});
+document.getElementById('btnRefresh').addEventListener('click',function(){
+  log('重新检测环境');
+  checkEnv();
+  if(cur===1){shown=40;render();}
+});
+document.getElementById('btnClear').addEventListener('click',function(){
+  document.getElementById('logs').innerHTML='';
+});
+document.getElementById('btnRepo').addEventListener('click',function(){
+  var r=MbApi.sh('am start -a android.intent.action.VIEW -d https://github.com/mikuilove1314-alt/AccessX');
+  log('打开项目主页 → '+(r||'ok'));
+});
+document.getElementById('btnClose').addEventListener('click',function(){
+  log('关闭模块');
+  MbApi.close();
+});
+
+log('应用面板已启动');
+checkEnv();
+render();
+</script>
+</body>
+</html>

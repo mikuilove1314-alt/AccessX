@@ -31,6 +31,12 @@ samples/                 示例 JS 模块
 
 `AccessX-src-v7.1.zip` 是本仓库同版本的打包文件，直接下载即可。
 
+
+## 示例模块
+
+`samples/应用面板/` 是仿 ShizuPosed 风格的应用管理面板（UI 模块），`samples/应用面板-v1.0.zip` 可直接导入。
+功能：应用停止、冻结 / 解冻、导出 APK、实时日志、Shizuku 与无障碍状态检测。
+
 ## 构建
 
 1. 准备 JDK 17、Android build-tools 34、platform android-36
