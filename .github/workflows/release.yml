@@ -13,44 +13,46 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: '17'
 
-      - uses: android-actions/setup-android@v3
-
-      - name: Install SDK packages
+      - name: Prepare SDK
         run: |
-          yes | sdkmanager --licenses >/dev/null 2>&1 || true
-          sdkmanager "platforms;android-35" "build-tools;34.0.0" 2>&1 | tee -a build.log
-          ls "$ANDROID_HOME/platforms" "$ANDROID_HOME/build-tools" 2>&1 | tee -a build.log
-          echo "ANDROID_HOME=$ANDROID_HOME JAVA_HOME=$JAVA_HOME" | tee -a build.log
+          SDK="${ANDROID_SDK_ROOT:-$ANDROID_HOME}"
+          echo "SDK=$SDK"
+          ls "$SDK" 2>&1
+          ls "$SDK/platforms" 2>&1
+          ls "$SDK/build-tools" 2>&1
+          PLAT="$SDK/platforms/android-35/android.jar"
+          if [ ! -f "$PLAT" ]; then
+            SM="$SDK/cmdline-tools/latest/bin/sdkmanager"
+            [ -x "$SM" ] || SM="$SDK/cmdline-tools/bin/sdkmanager"
+            (yes | "$SM" --licenses) || true
+            "$SM" "platforms;android-35" "build-tools;34.0.0"
+          fi
+          echo "PLAT_OK=$(test -f "$SDK/platforms/android-35/android.jar" && echo yes || echo no)"
 
       - name: Build APK
         run: |
+          set -x
           TAG="${GITHUB_REF_NAME#v}"
+          SDK="${ANDROID_SDK_ROOT:-$ANDROID_HOME}"
           JH="$JAVA_HOME" \
-          BT="$ANDROID_HOME/build-tools/34.0.0" \
-          PLAT="$ANDROID_HOME/platforms/android-35/android.jar" \
-          FA="$ANDROID_HOME/platforms/android-35/framework.aidl" \
-          VCODE="${{ github.run_number }}" VNAME="$TAG" bash build.sh 2>&1 | tee -a build.log
+          BT="$SDK/build-tools/34.0.0" \
+          PLAT="$SDK/platforms/android-35/android.jar" \
+          FA="$SDK/platforms/android-35/framework.aidl" \
+          VCODE="${{ github.run_number }}" VNAME="$TAG" \
+          bash build.sh
 
       - name: Pack source
         run: |
           TAG="${GITHUB_REF_NAME#v}"
           zip -qr "AccessX-src-v$TAG.zip" src build.sh README.md modbox.keystore libs/api libs/prov libs/aidl
-
-      - name: Upload build log back (debug)
-        if: always()
-        run: |
-          git config user.name ModBox
-          git config user.email modbox@local
-          git checkout -B ci-log
-          git add -f build.log || true
-          git commit -m "CI 日志" || true
-          git push -f https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }} ci-log || true
 
       - name: Publish release
         uses: softprops/action-gh-release@v2
