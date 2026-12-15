@@ -297,6 +297,45 @@
                     android:textColor="@color/dim"
                     android:textSize="22sp" />
             </LinearLayout>
+            <LinearLayout style="@style/Card"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+
+                <TextView style="@style/SectionTitle"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="开源" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:lineSpacingExtra="3dp"
+                    android:text="源码完整公开，无任何私有组件，可自行审计、编译与二次开发。"
+                    android:textColor="@color/dim"
+                    android:textSize="12sp" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    android:lineSpacingExtra="3dp"
+                    android:text="APK 由 aapt2 + javac + d8 + zipalign + apksigner 手工构建，不含 Gradle 与第三方 SDK。"
+                    android:textColor="@color/dim"
+                    android:textSize="12sp" />
+
+                <TextView
+                    android:id="@+id/sRepo"
+                    android:layout_width="match_parent"
+                    android:layout_height="42dp"
+                    android:layout_marginTop="14dp"
+                    android:background="@drawable/bg_btn"
+                    android:gravity="center"
+                    android:text="github.com/mikuilove1314-alt/AccessX"
+                    android:textColor="@color/text"
+                    android:textSize="11sp" />
+            </LinearLayout>
         </LinearLayout>
     </ScrollView>
 </LinearLayout>

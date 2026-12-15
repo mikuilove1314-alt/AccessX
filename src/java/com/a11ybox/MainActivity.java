@@ -423,6 +423,15 @@ public class MainActivity extends Activity {
             });
         }
 
+        v.findViewById(R.id.sRepo).setOnClickListener(x -> {
+            try {
+                startActivity(new Intent(Intent.ACTION_VIEW,
+                        Uri.parse("https://github.com/mikuilove1314-alt/AccessX")));
+            } catch (Throwable t) {
+                toast("打不开浏览器: " + t);
+            }
+        });
+
         v.findViewById(R.id.sDocs).setOnClickListener(x ->
                 startActivity(new Intent(MainActivity.this, DocsActivity.class)));
 
