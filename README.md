@@ -24,7 +24,6 @@ build.sh                 构建脚本
 libs/api libs/prov libs/aidl   Shizuku 依赖 jar
 libs/plat/android.jar    需自备（见下）
 modbox.keystore          调试签名，alias modbox，口令 modbox123
-samples/                 示例 JS 模块
 ```
 
 ## 安装包
