@@ -3,7 +3,7 @@
 Android 无障碍模块盒。纯 framework API 手写工程，不依赖 Gradle / AndroidX，
 用 aapt2 + javac + d8 + zipalign + apksigner 六步直接出 APK。
 
-当前版本 8.0。versionCode 由 tag 推出：`major*1000 + minor*10`（如 8.0 → 8000，7.9 → 7900），保证覆盖安装时版本号只升不降。
+当前版本 7.5。清单里不写死版本号，由 `build.sh` 的 `--version-code / --version-name` 注入；CI 按 tag 推导成 `major*1000 + minor*10`（7.5 → 7500），保证覆盖安装时版本号只升不降。
 
 ## 功能
 
@@ -42,7 +42,7 @@ Release 里的 `AccessX-src-vX.Y.zip` 是 CI 由该 tag 源码打包的同版本
 ## 自己编译
 
 ```
-VCODE=8000 VNAME=8.0 bash build.sh
+VCODE=7500 VNAME=7.5 bash build.sh
 # 或指定本机 JDK / build-tools / android.jar：
 JH=/path/to/jdk BT=/path/to/build-tools/34.0.0 PLAT=/path/to/android-35/android.jar bash build.sh
 ```
